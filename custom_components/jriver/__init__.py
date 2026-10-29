@@ -14,10 +14,6 @@ from hamcws import (
 import voluptuous as vol
 
 from homeassistant.components.media_player import MediaClass, MediaType
-from homeassistant.components.wake_on_lan import (
-    DOMAIN as WOL_DOMAIN,
-    SERVICE_SEND_MAGIC_PACKET,
-)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     CONF_ENTITY_ID,
@@ -58,6 +54,10 @@ _LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.MEDIA_PLAYER, Platform.REMOTE, Platform.SENSOR]
 
 PLATFORM_SCHEMA = cv.platform_only_config_schema
+
+# defined locally as the wake_on_lan integration does not export these consistently across HA versions
+WOL_DOMAIN = "wake_on_lan"
+SERVICE_SEND_MAGIC_PACKET = "send_magic_packet"
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
